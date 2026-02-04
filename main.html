@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Campus Tour</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene>
+
+  <!-- Images -->
+  <a-assets>
+    <img id="classroom" src="assets/classroom.jpg">
+    <img id="lab" src="assets/lab.jpg">
+    <img id="college" src="assets/college.jpg">
+  </a-assets>
+
+  <!-- Camera + Bigger Cursor -->
+  <a-camera position="0 1.6 0">
+    <a-cursor color="black" radius="0.03"></a-cursor>
+  </a-camera>
+
+  <!-- Background -->
+  <a-sky id="sky" src="#classroom"></a-sky>
+
+  <!-- Info Text -->
+  <a-text
+    id="info"
+    value="Classroom"
+    position="-1.5 2 -3"
+    color="black">
+  </a-text>
+
+  <!-- Classroom Box -->
+  <a-box position="-1 1 -2" scale="0.8 0.8 0.2" color="blue"
+    onclick="changeScene('classroom','Classroom')">
+    <a-text value="Classroom"
+      position="0 0 0.6"
+      align="center"
+      color="white"
+      width="2">
+    </a-text>
+  </a-box>
+
+  <!-- Lab Box -->
+  <a-box position="0 1 -2" scale="0.8 0.8 0.2" color="green"
+    onclick="changeScene('lab','Lab')">
+    <a-text value="Lab"
+      position="0 0 0.6"
+      align="center"
+      color="white"
+      width="2">
+    </a-text>
+  </a-box>
+
+  <!-- College Box -->
+  <a-box position="1 1 -2" scale="0.8 0.8 0.2" color="red"
+    onclick="changeScene('college','College')">
+    <a-text value="College"
+      position="0 0 0.6"
+      align="center"
+      color="white"
+      width="2">
+    </a-text>
+  </a-box>
+
+</a-scene>
+
+<script>
+function changeScene(img, text) {
+  document.querySelector('#sky').setAttribute('src', '#' + img);
+  document.querySelector('#info').setAttribute('value', text);
+}
+</script>
+
+</body>
+</html>
